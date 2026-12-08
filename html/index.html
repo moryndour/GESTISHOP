@@ -8,8 +8,6 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
- 
-
   <header class="topbar">
     <a class="brand" href="#produits"><span class="brand-mark">G</span><span>Gesti<span class="brand-light">Shop</span></span></a>
     <nav class="main-nav" aria-label="Navigation principale">
@@ -59,16 +57,16 @@
       <div class="auth-card">
         <div class="auth-symbol">＋</div><p class="eyebrow centered">REJOIGNEZ GESTISHOP</p>
         <h1>Créer un compte</h1><p class="muted centered">Renseignez vos informations pour commencer.</p>
-        <form>
+        <form id="formulaire">
           <div class="field-grid">
-            <label>Prénom <em>*</em><input type="text" placeholder="Awa"></label>
-            <label>Nom <em>*</em><input type="text" placeholder="Diallo"></label>
+            <label>Prénom <em>*</em><input type="text" placeholder="Awa" id="prenom" name="prenom"></label>
+            <label>Nom <em>*</em><input type="text" placeholder="Diallo" id="nom" name="nom"></label>
           </div>
-          <label>Adresse email <em>*</em><input type="email" placeholder="awa.diallo@exemple.com"></label>
-          <label>Mot de passe <em>*</em><input type="password" placeholder="••••••••"></label>
+          <label>Adresse email <em>*</em><input type="email" placeholder="awa.diallo@exemple.com" id="email" name="email"></label>
+          <label>Mot de passe <em>*</em><input type="password" placeholder="••••••••" id="motdepasse" name="motdepasse"></label>
           <small class="field-help">8 caractères minimum, dont 1 majuscule et 1 chiffre.</small>
-          <label>Confirmer le mot de passe <em>*</em><input type="password" placeholder="••••••••"></label>
-          <button class="btn btn-primary btn-full" type="button">Créer mon compte</button>
+          <label>Confirmer le mot de passe <em>*</em><input type="password" placeholder="••••••••" id="confirmermotdepasse"></label>
+          <button class="btn btn-primary btn-full" type="button" id="btn1">Créer mon compte</button>
         </form>
         <p class="auth-switch">Déjà inscrit ? <a href="#connexion">Se connecter</a></p>
         <p class="form-footnote">Le compte créé depuis cette page possède le rôle Utilisateur.</p>
@@ -80,10 +78,10 @@
         <div class="auth-symbol">↗</div><p class="eyebrow centered">BON RETOUR</p>
         <h1>Connexion</h1><p class="muted centered">Connectez-vous à votre espace GestiShop.</p>
         <div class="notice notice-error"><span>!</span><span>Email ou mot de passe incorrect.</span></div>
-        <form>
-          <label>Adresse email<input type="email" placeholder="votre@email.com"></label>
-          <label>Mot de passe<input type="password" placeholder="••••••••"></label>
-          <button class="btn btn-primary btn-full" type="button">Se connecter</button>
+        <form id="formulaireConnexion">
+          <label>Adresse email<input type="email" placeholder="votre@email.com " id="emailconnexion"></label>
+          <label>Mot de passe<input type="password" placeholder="••••••••" id="motdepassseConnexion"></label>
+          <button class="btn btn-primary btn-full" type="button" id="btn2">Se connecter</button>
         </form>
         <p class="auth-switch">Pas encore de compte ? <a href="#inscription">Créer un compte</a></p>
       </div>
@@ -166,4 +164,5 @@
 
   <footer class="site-footer"><span>© 2026 GestiShop</span><span>Interface de démonstration · HTML & CSS uniquement</span></footer>
 </body>
+<script src="inscription.js"></script>
 </html>
