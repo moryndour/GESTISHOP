@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interface GestiShop — catalogue, authentification et gestion.">
+  <title>GestiShop — Interface</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Ajouts pour le JS de la partie Produits (tu peux les copier à la fin de style.css) */
+    .erreur{display:block;color:var(--danger);font-size:11px;font-weight:700;margin-top:4px}
+    .erreur:empty{display:none}
+    form input.invalide,form select.invalide{border-color:var(--danger);background:#FEF2F2}
+    .vide{text-align:center;color:var(--muted);padding:26px}
+    .toasts{position:fixed;right:20px;bottom:20px;z-index:50;display:grid;gap:8px}
+    .toast{background:#172033;color:#fff;padding:12px 16px;border-radius:9px;font-weight:700;font-size:13px;box-shadow:var(--shadow)}
+    .toast--erreur{background:var(--danger)}
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="#produits"><span class="brand-mark">G</span><span>Gesti<span class="brand-light">Shop</span></span></a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="#produits">Produits</a>
+      <a href="#categories">Catégories</a>
+      <a href="#utilisateurs">Utilisateurs</a>
+    </nav>
+    <div class="account-area">
+      <a class="btn btn-outline btn-small" href="#connexion">Se connecter</a>
+      <a class="btn btn-primary btn-small" href="#inscription">Créer un compte</a>
+      <span class="user-chip"><span class="avatar">AD</span><span><b>Awa Diallo</b><small>Utilisateur</small></span></span>
+      <a class="btn btn-outline btn-small logout" href="#produits">Déconnexion</a>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- Catalogue visiteur : écran affiché par défaut (tableau rempli par produits.js) -->
+    <section class="screen default-screen" id="produits">
+      <div class="notice notice-info"><span class="notice-icon">i</span><span>Vous consultez le catalogue en lecture seule. <a href="#connexion">Connectez-vous</a> pour ajouter, modifier ou supprimer des produits.</span></div>
+      <div class="page-heading">
+        <div><p class="eyebrow">GESTION DU CATALOGUE</p><h1>Catalogue produits</h1><p class="muted"></p></div>
+        <a class="btn btn-primary" href="#nouveau-produit">＋ Nouveau produit</a>
+      </div>
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input type="search" placeholder="Rechercher un produit…" aria-label="Rechercher un produit"></label>
+        <select aria-label="Filtrer par catégorie"></select>
+      </div>
+      <div class="table-card">
+        <table>
+          <thead><tr><th>PRODUIT</th><th>CATÉGORIE</th><th>PRIX</th><th>STOCK</th><th>NOTE</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="table-footer"><span></span><span>Prix en FCFA</span></div>
+      </div>
+      <p class="demo-hint">Écran visiteur · Pour voir les autres maquettes, utilisez les liens de navigation et les boutons.</p>
+    </section>
+
+    <section class="screen auth-screen" id="inscription">
+      <div class="auth-card">
+        <div class="auth-symbol">＋</div><p class="eyebrow centered">REJOIGNEZ GESTISHOP</p>
+        <h1>Créer un compte</h1><p class="muted centered">Renseignez vos informations pour commencer.</p>
+        <form>
+          <div class="field-grid">
+            <label>Prénom <em>*</em><input type="text" placeholder="Awa"></label>
+            <label>Nom <em>*</em><input type="text" placeholder="Diallo"></label>
+          </div>
+          <label>Adresse email <em>*</em><input type="email" placeholder="awa.diallo@exemple.com"></label>
+          <label>Mot de passe <em>*</em><input type="password" placeholder="••••••••"></label>
+          <small class="field-help">8 caractères minimum, dont 1 majuscule et 1 chiffre.</small>
+          <label>Confirmer le mot de passe <em>*</em><input type="password" placeholder="••••••••"></label>
+          <button class="btn btn-primary btn-full" type="button">Créer mon compte</button>
+        </form>
+        <p class="auth-switch">Déjà inscrit ? <a href="#connexion">Se connecter</a></p>
+        <p class="form-footnote">Le compte créé depuis cette page possède le rôle Utilisateur.</p>
+      </div>
+    </section>
+
+    <section class="screen auth-screen" id="connexion">
+      <div class="auth-card compact">
+        <div class="auth-symbol">↗️</div><p class="eyebrow centered">BON RETOUR</p>
+        <h1>Connexion</h1><p class="muted centered">Connectez-vous à votre espace GestiShop.</p>
+        <div class="notice notice-error"><span>!</span><span>Email ou mot de passe incorrect.</span></div>
+        <form>
+          <label>Adresse email<input type="email" placeholder="votre@email.com"></label>
+          <label>Mot de passe<input type="password" placeholder="••••••••"></label>
+          <button class="btn btn-primary btn-full" type="button">Se connecter</button>
+        </form>
+        <p class="auth-switch">Pas encore de compte ? <a href="#inscription">Créer un compte</a></p>
+      </div>
+    </section>
+
+    <!-- Gestion des produits (tableau rempli par produits.js) -->
+    <section class="screen" id="gestion-produits">
+      <div class="page-heading">
+        <div><p class="eyebrow">ESPACE DE GESTION</p><h1>Produits</h1><p class="muted"></p></div>
+        <a class="btn btn-primary" href="#nouveau-produit">＋ Nouveau produit</a>
+      </div>
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input type="search" placeholder="Rechercher un produit…" aria-label="Rechercher un produit"></label>
+        <select aria-label="Filtrer par catégorie"></select>
+      </div>
+      <div class="table-card">
+        <table><thead><tr><th>PRODUIT</th><th>CATÉGORIE</th><th>PRIX</th><th>STOCK</th><th>NOTE</th><th>ACTIONS</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="table-footer"><span></span><span>Prix en FCFA</span></div>
+      </div>
+    </section>
+
+    <section class="screen" id="categories">
+      <div class="page-heading"><div><p class="eyebrow">ORGANISATION DU CATALOGUE</p><h1>Catégories</h1><p class="muted">3 catégories enregistrées</p></div></div>
+      <div class="split-layout">
+        <div class="table-card"><table><thead><tr><th>LIBELLÉ</th><th>CODE</th><th>PRODUITS</th><th>ACTIONS</th></tr></thead><tbody>
+          <tr><td><span class="badge badge-blue">Informatique</span></td><td class="code">informatique</td><td>4</td><td class="actions"><a href="#modifier-categorie">✎</a><a class="delete" href="#confirmation">▢</a></td></tr>
+          <tr><td><span class="badge badge-purple">Téléphonie</span></td><td class="code">telephonie</td><td>3</td><td class="actions"><a href="#modifier-categorie">✎</a><a class="delete" href="#confirmation">▢</a></td></tr>
+          <tr><td><span class="badge badge-orange">Bureautique</span></td><td class="code">bureautique</td><td>3</td><td class="actions"><a href="#modifier-categorie">✎</a><a class="delete" href="#confirmation">▢</a></td></tr>
+        </tbody></table></div>
+        <aside class="form-card"><div class="card-icon">▦</div><h2>Nouvelle catégorie</h2><p class="muted">Le code sera généré automatiquement.</p>
+          <form><label>Libellé <em>*</em><input placeholder="Ex. : Accessoires"></label><label>Code généré<input class="readonly" value="accessoires" readonly></label><label>Description<textarea placeholder="Description facultative…"></textarea></label><button type="button" class="btn btn-primary btn-full">Ajouter la catégorie</button></form>
+        </aside>
+      </div>
+      <div class="notice notice-warning"><span>!</span><span>Exemple de règle : impossible de supprimer « Informatique » car 4 produits y sont rattachés.</span></div>
+    </section>
+
+    <section class="screen" id="utilisateurs">
+      <div class="page-heading"><div><p class="eyebrow">ADMINISTRATION</p><h1>Utilisateurs</h1><p class="muted">4 comptes · 2 administrateurs</p></div><span class="badge badge-dark">Accès administrateur</span></div>
+      <div class="split-layout users-layout">
+        <div class="table-card"><table><thead><tr><th>NOM</th><th>EMAIL</th><th>RÔLE</th><th>CRÉÉ LE</th></tr></thead><tbody>
+          <tr><td><b>Admin GestiShop</b></td><td>admin@gestishop.sn</td><td><span class="badge badge-dark">admin</span></td><td>01/12/2026</td></tr>
+          <tr><td><b>Awa Diallo</b></td><td>awa.diallo@group.sn</td><td><span class="badge badge-green">user</span></td><td>07/12/2026</td></tr>
+          <tr><td><b>Moussa Traoré</b></td><td>moussa.t@msk.com</td><td><span class="badge badge-green">user</span></td><td>07/12/2026</td></tr>
+          <tr><td><b>Ibrahima Koné</b></td><td>ibra.kone@home.com</td><td><span class="badge badge-dark">admin</span></td><td>07/12/2026</td></tr>
+        </tbody></table></div>
+        <aside class="form-card"><div class="card-icon">＋</div><h2>Nouveau compte</h2><p class="muted">Réservé à l'administrateur.</p>
+          <form><div class="field-grid"><label>Prénom <em>*</em><input placeholder="Ibrahima"></label><label>Nom <em>*</em><input placeholder="Koné"></label></div><label>Email <em>*</em><input type="email" placeholder="nom@email.com"></label><label>Mot de passe provisoire <em>*</em><input type="password" placeholder="••••••••"></label><label>Rôle <em>*</em><select><option>Utilisateur</option><option>Administrateur</option></select></label><button type="button" class="btn btn-primary btn-full">Créer le compte</button></form>
+        </aside>
+      </div>
+    </section>
+
+    <section class="screen" id="aucune-categorie">
+      <div class="page-heading"><div><p class="eyebrow">ESPACE DE GESTION</p><h1>Produits</h1><p class="muted">0 produit · 0 catégorie</p></div><button class="btn btn-disabled" disabled title="Créez d'abord une catégorie">＋ Nouveau produit</button></div>
+      <div class="notice notice-warning"><span>!</span><span>Un produit doit appartenir à une catégorie. Aucune catégorie n'existe pour le moment.</span></div>
+      <div class="empty-state"><div class="empty-icon">▱</div><h2>Aucune catégorie disponible</h2><p>Pour ajouter des produits, commencez par créer au moins une catégorie (ex. : Informatique, Téléphonie…).</p><a class="btn btn-primary" href="#categories">＋ Créer une catégorie</a></div>
+    </section>
+
+    <!-- Modale produit : la MÊME sert à la création et à la modification (champ caché id) -->
+    <section class="screen modal-screen" id="nouveau-produit">
+      <div class="modal-backdrop"><div class="modal-card"><a class="modal-close" href="#gestion-produits" aria-label="Fermer">×</a><p class="eyebrow">CATALOGUE</p><h2 id="titre-modale">Nouveau produit</h2><p class="muted">Renseignez les informations de l'article.</p>
+        <form id="form-produit" novalidate>
+          <input type="hidden" name="id">
+          <label>Nom du produit <em>*</em><input name="nom" placeholder="Ex. : Disque dur externe 1 To"><small class="erreur" data-erreur="nom"></small></label>
+          <label>Catégorie <em>*</em><select name="categorie"></select><small class="field-help">Liste alimentée par les catégories enregistrées.</small><small class="erreur" data-erreur="categorie"></small></label>
+          <div class="field-grid three">
+            <label>Prix (FCFA) <em>*</em><input name="prix" type="number" placeholder="42000"><small class="erreur" data-erreur="prix"></small></label>
+            <label>Stock <em>*</em><input name="stock" type="number" placeholder="10"><small class="erreur" data-erreur="stock"></small></label>
+            <label>Note (0–5)<input name="note" type="number" step="0.1" placeholder="4.2"><small class="erreur" data-erreur="note"></small></label>
+          </div>
+          <p class="erreur" data-erreur="general"></p>
+          <div class="modal-actions"><a class="btn btn-outline" href="#gestion-produits">Annuler</a><button class="btn btn-primary" type="submit">Enregistrer</button></div>
+        </form>
+      </div></div>
+    </section>
+
+    <section class="screen modal-screen" id="modifier-categorie">
+      <div class="modal-backdrop"><div class="modal-card narrow"><a class="modal-close" href="#categories">×</a><h2>Modifier la catégorie</h2><form><label>Libellé<input value="Informatique"></label><label>Code<input value="informatique" readonly class="readonly"></label><label>Description<textarea placeholder="Description facultative…"></textarea></label><div class="modal-actions"><a class="btn btn-outline" href="#categories">Annuler</a><button class="btn btn-primary" type="button">Enregistrer</button></div></form></div></div>
+    </section>
+
+    <!-- Confirmation de suppression (le texte et le bouton sont pilotés par produits.js) -->
+    <section class="screen modal-screen" id="confirmation">
+      <div class="modal-backdrop"><div class="confirm-card"><div class="confirm-icon">!</div><h2>Confirmer la suppression</h2><p id="confirmation-question">Supprimer cet élément ?</p><p class="muted">Cette action est définitive. L'élément sera retiré du catalogue pour tous les utilisateurs.</p><div class="modal-actions"><a class="btn btn-outline" href="#gestion-produits">Annuler</a><a class="btn btn-danger" id="btn-confirmer-suppression" href="#gestion-produits">Supprimer</a></div></div></div>
+    </section>
+  </main>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <footer class="site-footer"><span>©️ 2026 GestiShop</span><span>Interface de démonstration</span></footer>
+
+  <script type="module" src="produits.js"></script>
+</body>
+</html>
