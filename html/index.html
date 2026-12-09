@@ -122,20 +122,85 @@
       <div class="notice notice-warning"><span>!</span><span>Exemple de règle : impossible de supprimer « Informatique » car 4 produits y sont rattachés.</span></div>
     </section>
 
-    <section class="screen" id="utilisateurs">
-      <div class="page-heading"><div><p class="eyebrow">ADMINISTRATION</p><h1>Utilisateurs</h1><p class="muted">4 comptes · 2 administrateurs</p></div><span class="badge badge-dark">Accès administrateur</span></div>
-      <div class="split-layout users-layout">
-        <div class="table-card"><table><thead><tr><th>NOM</th><th>EMAIL</th><th>RÔLE</th><th>CRÉÉ LE</th></tr></thead><tbody>
-          <tr><td><b>Admin GestiShop</b></td><td>admin@gestishop.sn</td><td><span class="badge badge-dark">admin</span></td><td>01/12/2026</td></tr>
-          <tr><td><b>Awa Diallo</b></td><td>awa.diallo@group.sn</td><td><span class="badge badge-green">user</span></td><td>07/12/2026</td></tr>
-          <tr><td><b>Moussa Traoré</b></td><td>moussa.t@msk.com</td><td><span class="badge badge-green">user</span></td><td>07/12/2026</td></tr>
-          <tr><td><b>Ibrahima Koné</b></td><td>ibra.kone@home.com</td><td><span class="badge badge-dark">admin</span></td><td>07/12/2026</td></tr>
-        </tbody></table></div>
-        <aside class="form-card"><div class="card-icon">＋</div><h2>Nouveau compte</h2><p class="muted">Réservé à l'administrateur.</p>
-          <form><div class="field-grid"><label>Prénom <em>*</em><input placeholder="Ibrahima"></label><label>Nom <em>*</em><input placeholder="Koné"></label></div><label>Email <em>*</em><input type="email" placeholder="nom@email.com"></label><label>Mot de passe provisoire <em>*</em><input type="password" placeholder="••••••••"></label><label>Rôle <em>*</em><select><option>Utilisateur</option><option>Administrateur</option></select></label><button type="button" class="btn btn-primary btn-full">Créer le compte</button></form>
+   
+<section class="screen" id="utilisateurs">
+
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">ADMINISTRATION</p>
+            <h1>Utilisateurs</h1>
+            <p class="muted">Gestion des comptes</p>
+        </div>
+        <span class="badge badge-dark">Accès administrateur</span>
+    </div>
+
+    <div class="split-layout users-layout">
+
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>NOM</th>
+                        <th>EMAIL</th>
+                        <th>RÔLE</th>
+                        <th>CRÉÉ LE</th>
+                    </tr>
+                </thead>
+
+                <tbody id="listeUtilisateurs">
+                    
+                </tbody>
+            </table>
+        </div>
+
+        <aside class="form-card">
+            <div class="card-icon">＋</div>
+            <h2>Nouveau compte</h2>
+            <p class="muted">Réservé à l'administrateur.</p>
+
+            <form id="formUtilisateur">
+
+                <div class="field-grid">
+                    <label>
+                        Prénom <em>*</em>
+                        <input type="text" name="prenom" placeholder="Ibrahima" required>
+                    </label>
+
+                    <label>
+                        Nom <em>*</em>
+                        <input type="text" name="nom" placeholder="Koné" required>
+                    </label>
+                </div>
+
+                <label>
+                    Email <em>*</em>
+                    <input type="email" name="email" placeholder="nom@email.com" required>
+                </label>
+
+                <label>
+                    Mot de passe provisoire <em>*</em>
+                    <input type="password" name="motDePasse" required>
+                </label>
+
+                <label>
+                    Rôle <em>*</em>
+                    <select name="role">
+                        <option value="user">Utilisateur</option>
+                        <option value="admin">Administrateur</option>
+                    </select>
+                </label>
+
+                <button type="submit" class="btn btn-primary btn-full">
+                    Créer le compte
+                </button>
+
+            </form>
         </aside>
-      </div>
-    </section>
+
+    </div>
+
+</section>
+
 
     <section class="screen" id="aucune-categorie">
       <div class="page-heading"><div><p class="eyebrow">ESPACE DE GESTION</p><h1>Produits</h1><p class="muted">0 produit · 0 catégorie</p></div><button class="btn btn-disabled" disabled title="Créez d'abord une catégorie">＋ Nouveau produit</button></div>
@@ -165,4 +230,7 @@
   <footer class="site-footer"><span>© 2026 GestiShop</span><span>Interface de démonstration · HTML & CSS uniquement</span></footer>
 </body>
 <script src="inscription.js"></script>
+<script src="admin.js"></script>
 </html>
+ 
+
